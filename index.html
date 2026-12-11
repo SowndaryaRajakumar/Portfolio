@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sowndarya R — Metro Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/metro.css"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-train">🚇</div>
+    <div class="loader-text">SOWNDARYA METRO</div>
+    <div class="loader-line"><div class="loader-progress"></div></div>
+    <div class="loader-sub">Loading your journey...</div>
+  </div>
+</div>
+
+<!-- METRO SYSTEM WRAPPER -->
+<div id="metroApp">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-logo">
+      <span class="tb-icon">🚇</span>
+      <span class="tb-name">SR METRO</span>
+    </div>
+    <div class="tb-status">
+      <span class="status-dot-live"></span>
+      <span id="currentStationLabel">HOME STATION</span>
+    </div>
+    <div class="tb-controls">
+      <button id="muteBtn" title="Toggle Music" class="ctrl-btn">🔊</button>
+      <button id="helpBtn" title="Keyboard Shortcuts" class="ctrl-btn">⌨</button>
+    </div>
+  </div>
+
+  <!-- ARRIVAL BOARD -->
+  <div class="arrival-board" id="arrivalBoard">
+    <div class="ab-header">NEXT DEPARTURES</div>
+    <div class="ab-entries" id="abEntries"></div>
+  </div>
+
+  <!-- MAIN VIEWPORT -->
+  <div id="stationViewport">
+    <!-- Stations rendered here dynamically -->
+    <div id="stationContainer"></div>
+  </div>
+
+  <!-- METRO MAP MINIMAP -->
+  <div class="minimap" id="minimap">
+    <div class="mm-title">METRO LINE SR-1</div>
+    <canvas id="minimapCanvas" width="300" height="120"></canvas>
+    <div class="mm-legend">
+      <span class="mm-dot active-dot"></span><span>Current</span>
+      <span class="mm-dot egg-dot"></span><span>Secret</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION ARROWS -->
+  <button class="nav-arrow nav-prev" id="prevBtn" aria-label="Previous Station">◀</button>
+  <button class="nav-arrow nav-next" id="nextBtn" aria-label="Next Station">▶</button>
+
+  <!-- TRAIN ELEMENT -->
+  <div class="metro-train-overlay" id="trainOverlay">
+    <div class="train-body">
+      <div class="train-car train-head">
+        <div class="train-window"></div>
+        <div class="train-window"></div>
+        <div class="train-headlight"></div>
+      </div>
+      <div class="train-car">
+        <div class="train-window"></div>
+        <div class="train-window"></div>
+      </div>
+      <div class="train-car">
+        <div class="train-window"></div>
+        <div class="train-window"></div>
+      </div>
+    </div>
+    <div class="train-sparks" id="trainSparks"></div>
+  </div>
+
+  <!-- PLATFORM DOORS -->
+  <div class="platform-doors" id="platformDoors">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+  </div>
+
+  <!-- KEYBOARD HELP MODAL -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>⌨ KEYBOARD SHORTCUTS</span>
+        <button class="modal-close" id="closeHelp">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-row"><kbd>←</kbd><kbd>→</kbd> Navigate stations</div>
+        <div class="shortcut-row"><kbd>1</kbd>–<kbd>7</kbd> Jump to station</div>
+        <div class="shortcut-row"><kbd>M</kbd> Toggle music</div>
+        <div class="shortcut-row"><kbd>H</kbd> Go Home</div>
+        <div class="shortcut-row"><kbd>?</kbd> This help</div>
+        <div class="shortcut-row"><kbd>K</kbd> Secret Easter egg 🥚</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EASTER EGG STATION POPUP -->
+  <div class="easter-egg-popup" id="easterEgg">
+    <div class="ee-inner">
+      <div class="ee-icon">🥚</div>
+      <h3>SECRET STATION FOUND!</h3>
+      <p>You discovered the <strong>KONAMI STATION</strong> — a hidden stop on the SR Metro where dreams are compiled and bugs are squashed. Achievement unlocked: <em>True Explorer</em> 🏅</p>
+      <button class="btn-ee" id="closeEgg">Continue Journey →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- AMBIENT AUDIO -->
+<audio id="bgMusic" loop preload="none">
+  <!-- Using Web Audio API instead -->
+</audio>
+
+<script src="js/metro-audio.js"></script>
+<script src="js/metro-map.js"></script>
+<script src="js/metro-stations.js"></script>
+<script src="js/metro-train.js"></script>
+<script src="js/metro-travel.js"></script>
+<script src="js/announcements.js"></script>
+<script src="js/ticket.js"></script>
+<script src="js/metro-main.js"></script>
+</body>
+</html>
